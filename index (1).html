@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2B1B5A">
+<title>Africa Beauty – Trouve ta coiffeuse en Afrique</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💇🏾‍♀️</text></svg>">
+<style>
+:root{
+  --indigo:#2B1B5A; --indigo-2:#3D2A7A; --ocre:#F2A81D; --magenta:#C2185B;
+  --fond:#FBF8FD; --carte:#FFFFFF; --texte:#241A3D; --doux:#6B6280; --ligne:#E4DDF0;
+  --font:"Bricolage Grotesque","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--fond:#161029; --carte:#211840; --texte:#F4EFFB; --doux:#B3A8CC; --ligne:#3A2E5E;}
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:var(--font);background:var(--fond);color:var(--texte);line-height:1.5;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.ecran{display:none;min-height:100vh;flex-direction:column}
+.ecran.actif{display:flex}
+
+/* Accueil */
+#accueil{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
+#accueil::before{ /* motif inspiré du bogolan / pagne */
+  content:"";position:absolute;inset:0;opacity:.14;
+  background:
+    linear-gradient(45deg,var(--ocre) 25%,transparent 25%) 0 0/36px 36px,
+    linear-gradient(-45deg,var(--ocre) 25%,transparent 25%) 0 0/36px 36px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,transparent 55%);
+  mask-image:linear-gradient(180deg,#000 0,transparent 55%);
+}
+.accueil-in{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:48px 24px 40px;max-width:520px;width:100%;margin:0 auto}
+.marque{font-weight:700;font-size:1.05rem;letter-spacing:.02em;display:flex;align-items:center;gap:10px;margin-bottom:auto}
+.marque i{width:14px;height:14px;background:var(--ocre);border-radius:50%;display:inline-block;box-shadow:18px 0 0 var(--magenta)}
+.marque span{margin-left:18px}
+h1{font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:56px 0 16px}
+.sous{font-size:1.1rem;color:#D9D0F0;max-width:34ch;margin-bottom:32px}
+.btn{display:block;width:100%;padding:18px 20px;border-radius:14px;font-weight:700;font-size:1.05rem;text-align:center;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-ocre{background:var(--ocre);color:#2B1B5A}
+.btn-contour{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);margin-top:12px}
+.pied{margin-top:28px;font-size:.9rem;color:#BDB1DA}
+
+/* Écrans de choix */
+.haut{background:var(--indigo);color:#fff;padding:18px 20px 22px}
+.haut-in{max-width:520px;margin:0 auto}
+.retour{background:none;color:#D9D0F0;font-weight:600;padding:6px 0;margin-bottom:10px}
+.haut h2{font-size:1.7rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.haut p{color:#D9D0F0;margin-top:6px}
+.etapes{display:flex;gap:6px;margin-top:16px}
+.etapes b{height:5px;flex:1;border-radius:3px;background:rgba(255,255,255,.25)}
+.etapes b.ok{background:var(--ocre)}
+.corps{flex:1;padding:20px;max-width:520px;width:100%;margin:0 auto}
+.recherche{width:100%;padding:14px 16px;border-radius:12px;border:2px solid var(--ligne);background:var(--carte);color:var(--texte);font:inherit;margin-bottom:16px}
+.recherche:focus{border-color:var(--magenta);outline:none}
+.liste{display:grid;gap:10px;list-style:none;padding:0}
+.choix{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:14px;background:var(--carte);border:2px solid var(--ligne);font-weight:600;font-size:1.05rem}
+.choix:hover,.choix:active{border-color:var(--magenta)}
+.choix .drap{font-size:1.7rem;line-height:1}
+.choix small{display:block;font-weight:400;color:var(--doux);font-size:.85rem}
+.choix .fl{margin-left:auto;color:var(--magenta);font-weight:800}
+.vide{color:var(--doux);padding:20px 0;text-align:center}
+
+/* Récap */
+.recap{background:var(--carte);border:2px solid var(--ligne);border-radius:16px;padding:22px;margin-bottom:16px}
+.recap .lieu{font-size:1.5rem;font-weight:800}
+.recap .pays{color:var(--doux)}
+.suite{border-left:5px solid var(--ocre);padding:4px 0 4px 14px;color:var(--doux);margin:18px 0 24px}
+.btn-plein{background:var(--magenta);color:#fff}
+.btn-gris{background:transparent;color:var(--texte);border:2px solid var(--ligne);margin-top:10px}
+
+/* Services */
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 16px;border-radius:16px;background:var(--carte);border:2px solid var(--ligne);font-weight:700;font-size:1.05rem;text-align:left}
+.svc:hover,.svc:active{border-color:var(--magenta)}
+.svc span{font-size:1.9rem;line-height:1}
+/* Coiffeuses */
+.cf{background:var(--carte);border:2px solid var(--ligne);border-radius:18px;padding:18px;margin-bottom:16px}
+.cf-tete{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.avatar{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem;background:var(--indigo-2);object-fit:cover}
+.cf-nom{font-weight:800;font-size:1.15rem;line-height:1.2}
+.cf-lieu{color:var(--doux);font-size:.9rem}
+.cf-titre{font-size:.9rem;color:var(--doux);margin-bottom:8px}
+.modeles{display:grid;gap:8px;margin-bottom:16px}
+.modele{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:var(--fond);border:2px solid var(--ligne)}
+.modele.sel{border-color:var(--magenta)}
+.modele .vign{width:46px;height:46px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(135deg,var(--ocre),var(--magenta))}
+.modele b{display:block;font-size:.98rem}
+.modele small{color:var(--doux)}
+.modele .prix{margin-left:auto;font-weight:800;white-space:nowrap;color:var(--magenta)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions .btn{padding:14px 10px;font-size:1rem}
+.btn-wa{background:transparent;color:#128C4A;border:2px solid #25D366}
+.btn-res{background:var(--magenta);color:#fff}
+.note{font-size:.85rem;color:var(--doux);margin-top:10px;text-align:center}
+.demo{border-left:5px solid var(--ocre);padding:4px 0 4px 14px;color:var(--doux);margin:0 0 18px;font-size:.92rem}
+
+/* Formulaire coiffeuse */
+.champ{margin-bottom:18px}
+.champ>label{display:block;font-weight:700;margin-bottom:6px}
+.champ small{display:block;color:var(--doux);margin-top:4px;font-size:.85rem}
+.saisie{width:100%;padding:14px 16px;border-radius:12px;border:2px solid var(--ligne);background:var(--carte);color:var(--texte);font:inherit}
+.saisie:focus{border-color:var(--magenta);outline:none}
+.photo-ligne{display:flex;align-items:center;gap:14px}
+.btn-fichier{display:inline-block;padding:12px 16px;border-radius:12px;border:2px solid var(--magenta);color:var(--magenta);font-weight:700;cursor:pointer}
+.tel-ligne{display:flex;gap:8px;align-items:center}
+.tel-ligne span{font-weight:800;padding:0 4px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:999px;border:2px solid var(--ligne);background:var(--carte);font-weight:600}
+.chip[aria-pressed="true"]{background:var(--indigo-2);border-color:var(--indigo-2);color:#fff}
+.bloc{background:var(--carte);border:2px solid var(--ligne);border-radius:16px;padding:14px;margin-bottom:14px}
+.bloc h3{font-size:1.05rem;margin-bottom:10px}
+.ligne{display:grid;grid-template-columns:1fr 104px 44px;gap:8px;margin-bottom:8px}
+.suppr{background:var(--fond);border:2px solid var(--ligne);border-radius:12px;color:var(--magenta);font-weight:800;font-size:1.05rem}
+.mini{position:relative;display:inline-block}
+.suppr-photo{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--magenta);color:#fff;font-weight:800;font-size:.8rem}
+.ajout{background:none;color:var(--magenta);font-weight:700;padding:6px 0}
+.miniatures{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.miniatures img,.galerie img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.galerie{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
+.erreur{color:var(--magenta);font-weight:700;margin-bottom:12px;min-height:1.2em}
+.etiquette{display:inline-block;background:var(--ocre);color:#2B1B5A;font-weight:700;font-size:.8rem;padding:2px 10px;border-radius:999px;margin-top:4px}
+.apercu-img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ÉCRAN 1 : Accueil -->
+<main id="accueil" class="ecran actif" aria-label="Accueil">
+  <div class="accueil-in">
+    <div class="marque"><i aria-hidden="true"></i><span>Africa Beauty</span></div>
+    <h1>Trouve ta coiffeuse en Afrique</h1>
+    <p class="sous">Tresses, tissage, perruque, nattes, manucure, maquillage : trouve la bonne personne près de chez toi.</p>
+    <button class="btn btn-ocre" id="btn-chercher">Chercher une coiffeuse</button>
+    <button class="btn btn-contour" id="btn-coiffeuse">Je suis coiffeuse</button>
+    <p class="pied">Gratuit · Contact direct par WhatsApp</p>
+  </div>
+</main>
+
+<!-- ÉCRAN 2 : Pays -->
+<section id="pays" class="ecran" aria-label="Choix du pays">
+  <header class="haut"><div class="haut-in">
+    <button class="retour" data-va="accueil">← Accueil</button>
+    <h2>Dans quel pays es-tu ?</h2>
+    <div class="etapes" aria-hidden="true"><b class="ok"></b><b></b><b></b></div>
+  </div></header>
+  <div class="corps"><ul class="liste" id="liste-pays"></ul></div>
+</section>
+
+<!-- ÉCRAN 3 : Ville -->
+<section id="ville" class="ecran" aria-label="Choix de la ville">
+  <header class="haut"><div class="haut-in">
+    <button class="retour" data-va="pays">← Changer de pays</button>
+    <h2 id="titre-ville">Dans quelle ville ?</h2>
+    <p id="sous-ville"></p>
+    <div class="etapes" aria-hidden="true"><b class="ok"></b><b class="ok"></b><b></b></div>
+  </div></header>
+  <div class="corps"><ul class="liste" id="liste-villes"></ul></div>
+</section>
+
+<!-- ÉCRAN 4 : Service -->
+<section id="service" class="ecran" aria-label="Choix du service">
+  <header class="haut"><div class="haut-in">
+    <button class="retour" data-va="ville">← Changer de ville</button>
+    <h2>Quel service cherches-tu ?</h2>
+    <p id="sous-service"></p>
+    <div class="etapes" aria-hidden="true"><b class="ok"></b><b class="ok"></b><b class="ok"></b></div>
+  </div></header>
+  <div class="corps"><div class="grille" id="grille-services"></div></div>
+</section>
+
+<!-- ÉCRAN 5 : Coiffeuses -->
+<section id="resultats" class="ecran" aria-label="Coiffeuses">
+  <header class="haut"><div class="haut-in">
+    <button class="retour" data-va="service">← Changer de service</button>
+    <h2 id="titre-res"></h2>
+    <p id="sous-res"></p>
+  </div></header>
+  <div class="corps" id="liste-coiffeuses"></div>
+</section>
+
+<!-- ÉCRAN : Espace coiffeuse -->
+<section id="coiffeuse" class="ecran" aria-label="Espace coiffeuse">
+  <header class="haut"><div class="haut-in">
+    <button class="retour" data-va="accueil">← Accueil</button>
+    <h2>Je suis coiffeuse</h2>
+    <p>Crée ton profil et reçois des clientes sur WhatsApp.</p>
+  </div></header>
+  <div class="corps">
+    <div id="mon-profil" hidden></div>
+    <form id="form-insc" novalidate>
+      <div class="champ">
+        <label>Ta photo</label>
+        <div class="photo-ligne">
+          <div class="avatar" id="apercu-profil" aria-hidden="true">📷</div>
+          <label class="btn-fichier">Choisir une photo<input type="file" id="f-profil" accept="image/*" hidden></label>
+        </div>
+      </div>
+      <div class="champ"><label for="f-nom">Ton nom</label><input class="saisie" id="f-nom" type="text" autocomplete="name" placeholder="Ex : Aminata Ouédraogo"></div>
+      <div class="champ"><label for="f-pays">Ton pays</label><select class="saisie" id="f-pays"><option value="">Choisis ton pays</option></select></div>
+      <div class="champ"><label for="f-ville">Ta ville</label><select class="saisie" id="f-ville" disabled><option value="">Choisis d'abord le pays</option></select></div>
+      <div class="champ"><label for="f-tel">Ton numéro WhatsApp</label>
+        <div class="tel-ligne"><span id="f-indicatif">+</span><input class="saisie" id="f-tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="70 12 34 56"></div>
+        <small>Les clientes te contacteront sur ce numéro.</small></div>
+      <div class="champ"><label>Tes services</label><div class="chips" id="f-services"></div></div>
+      <div id="blocs-prix"></div>
+      <div class="champ"><label>Photos de tes coiffures (4 maximum)</label>
+        <label class="btn-fichier">Ajouter des photos<input type="file" id="f-galerie" accept="image/*" multiple hidden></label>
+        <div class="miniatures" id="miniatures"></div></div>
+      <p class="erreur" id="f-erreur" role="alert" aria-live="polite"></p>
+      <button type="submit" class="btn btn-plein">Créer mon profil</button>
+    </form>
+  </div>
+</section>
+
+<script>
+/* ---- Données : pour ajouter un pays ou une ville, modifie seulement cette liste ---- */
+const PAYS = [
+  { nom: "Burkina Faso",  drapeau: "🇧🇫", villes: ["Koudougou","Ouagadougou","Bobo-Dioulasso","Kaya","Ouahigouya"] },
+  { nom: "Mali",          drapeau: "🇲🇱", villes: ["Bamako","Sikasso","Kayes","Mopti"] },
+  { nom: "Niger",         drapeau: "🇳🇪", villes: ["Niamey","Zinder","Maradi","Agadez"] },
+  { nom: "Côte d'Ivoire", drapeau: "🇨🇮", villes: ["Abidjan","Bouaké","Yamoussoukro","Korhogo"] },
+  { nom: "Ghana",         drapeau: "🇬🇭", villes: ["Accra","Kumasi","Tamale","Takoradi"] },
+  { nom: "Sénégal",       drapeau: "🇸🇳", villes: ["Dakar","Thiès","Saint-Louis","Touba"] },
+  { nom: "Togo",          drapeau: "🇹🇬", villes: ["Lomé","Sokodé","Kara"] },
+  { nom: "Bénin",         drapeau: "🇧🇯", villes: ["Cotonou","Porto-Novo","Parakou"] }
+];
+
+/* Choix de la cliente (servira aux étapes suivantes) */
+const etat = { pays: null, ville: null, service: null };
+
+const $ = id => document.getElementById(id);
+function aller(id){
+  document.querySelectorAll(".ecran").forEach(e => e.classList.toggle("actif", e.id === id));
+  window.scrollTo(0,0);
+}
+function s(n){ return n > 1 ? "s" : ""; }
+
+/* Liste des pays */
+$("liste-pays").innerHTML = PAYS.map((p,i) =>
+  `<li><button class="choix" data-pays="${i}">
+     <span class="drap" aria-hidden="true">${p.drapeau}</span>
+     <span>${p.nom}<small>${p.villes.length} ville${s(p.villes.length)}</small></span>
+     <span class="fl" aria-hidden="true">›</span></button></li>`).join("");
+
+/* Liste des villes du pays choisi */
+function afficherVilles(){
+  const p = etat.pays;
+  $("titre-ville").textContent = "Dans quelle ville ?";
+  $("sous-ville").textContent = p.drapeau + " " + p.nom;
+  $("liste-villes").innerHTML = p.villes.map(v =>
+    `<li><button class="choix" data-ville="${v}"><span>${v}</span><span class="fl" aria-hidden="true">›</span></button></li>`).join("");
+}
+
+
+/* ---- Services ---- */
+const SERVICES = [
+  { nom: "Tresses", icone: "🪢" }, { nom: "Tissage", icone: "💁🏾‍♀️" },
+  { nom: "Perruque", icone: "👩🏾‍🦱" }, { nom: "Nattes", icone: "🌾" },
+  { nom: "Manucure", icone: "💅🏾" }, { nom: "Maquillage", icone: "💄" }
+];
+$("grille-services").innerHTML = SERVICES.map(v =>
+  `<button class="svc" data-service="${v.nom}"><span aria-hidden="true">${v.icone}</span>${v.nom}</button>`).join("");
+
+/* ---- Coiffeuses (EXEMPLES : à remplacer par les vraies inscriptions à l'étape 3) ----
+   tel = numéro WhatsApp au format international sans "+" (ex : 22670123456). Ceux-ci sont FAUX. */
+const COIFFEUSES = [
+  { nom:"Aminata Ouédraogo", pays:"Burkina Faso", ville:"Koudougou", tel:"22600000001", photo:"",
+    services:{ Tresses:[["Box braids",8000],["Knotless braids",12000]], Nattes:[["Nattes collées",3000],["Nattes africaines",4000]], Tissage:[["Tissage simple",10000]] } },
+  { nom:"Fatoumata Sawadogo", pays:"Burkina Faso", ville:"Koudougou", tel:"22600000002", photo:"",
+    services:{ Perruque:[["Pose de perruque lace",7000],["Perruque sur mesure",25000]], Maquillage:[["Maquillage de soirée",5000],["Maquillage mariée",15000]], Manucure:[["Pose de vernis",2000],["Gel complet",10000]] } },
+  { nom:"Salimata Traoré", pays:"Burkina Faso", ville:"Ouagadougou", tel:"22600000003", photo:"",
+    services:{ Tresses:[["Fulani braids",10000],["Twists",9000]], Tissage:[["Tissage frontal",15000]], Nattes:[["Nattes avec rajouts",6000]] } },
+  { nom:"Awa Diallo", pays:"Mali", ville:"Bamako", tel:"22300000004", photo:"",
+    services:{ Tresses:[["Tresses collées",6000],["Box braids longues",15000]], Tissage:[["Tissage brésilien",12000]], Manucure:[["Manucure complète",5000]] } },
+  { nom:"Adjoua Koffi", pays:"Côte d'Ivoire", ville:"Abidjan", tel:"22500000005", photo:"",
+    services:{ Tresses:[["Knotless braids",15000],["Cornrows",5000]], Perruque:[["Pose et coupe",10000]], Maquillage:[["Maquillage de jour",6000]] } },
+  { nom:"Khady Ndiaye", pays:"Sénégal", ville:"Dakar", tel:"22100000006", photo:"",
+    services:{ Tissage:[["Tissage avec closure",15000]], Nattes:[["Nattes à la sénégalaise",5000]], Manucure:[["Manucure et pédicure",8000]] } },
+  { nom:"Rolande Houngbo", pays:"Bénin", ville:"Cotonou", tel:"22900000007", photo:"",
+    services:{ Tresses:[["Tresses pagnes",7000],["Box braids",10000]], Maquillage:[["Maquillage mariée",20000]] } },
+  { nom:"Akossiwa Mensah", pays:"Togo", ville:"Lomé", tel:"22800000008", photo:"",
+    services:{ Perruque:[["Perruque lace front",30000]], Tissage:[["Tissage simple",8000]], Nattes:[["Nattes plates",3000]] } }
+];
+
+const ICONES = { Tresses:"🪢", Tissage:"💁🏾‍♀️", Perruque:"👩🏾‍🦱", Nattes:"🌾", Manucure:"💅🏾", Maquillage:"💄" };
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fcfa = n => n.toLocaleString("fr-FR") + " FCFA";
+function initiales(nom){ return nom.split(" ").map(m => m[0]).slice(0,2).join("").toUpperCase(); }
+
+/* ---- Base de données Supabase (clé publique, faite pour être dans l'app) ---- */
+const SB_URL = "https://pyxccscjrcxxctyxocqt.supabase.co/rest/v1/coiffeuses";
+const SB_RPC = "https://pyxccscjrcxxctyxocqt.supabase.co/rest/v1/rpc/";
+let modif = false;
+function nouveauJeton(){
+  try{ if (crypto.randomUUID) return crypto.randomUUID(); }catch(x){}
+  const a = new Uint8Array(16); crypto.getRandomValues(a);
+  return Array.from(a, b => b.toString(16).padStart(2,"0")).join("");
+}
+const SB_CLE = "sb_publishable_S3OCFwzPgyCziwfZYYv-kA_hh2j8ht6";
+const AFFICHER_EXEMPLES = false; /* true = ajoute les 8 profils d'exemple (faux numéros) */
+
+/* Les données viennent d'internet : on les nettoie avant de les afficher */
+const imgOk = u => typeof u === "string" && u.startsWith("data:image/") ? u : "";
+function propre(c){
+  const services = {};
+  if (c && c.services && typeof c.services === "object"){
+    for (const [k,v] of Object.entries(c.services)){
+      if (!SERVICES.some(x => x.nom === k) || !Array.isArray(v)) continue;
+      const l = v.map(m => [String(m && m[0] || "").slice(0,60), Math.round(Number(m && m[1]))]).filter(m => m[0] && isFinite(m[1]) && m[1] > 0);
+      if (l.length) services[k] = l;
+    }
+  }
+  return { id: c.id, nom: String(c.nom || "").slice(0,80), pays: String(c.pays || ""), ville: String(c.ville || ""),
+    tel: String(c.tel || "").replace(/\D/g,""), photo: imgOk(c.photo),
+    galerie: Array.isArray(c.galerie) ? c.galerie.map(imgOk).filter(Boolean).slice(0,4) : [], services };
+}
+
+let courante = [], dernierChargement = 0;
+async function afficherCoiffeuses(){
+  const svc = etat.service, boite = $("liste-coiffeuses"), jeton = ++dernierChargement;
+  $("titre-res").textContent = svc + " à " + etat.ville;
+  $("sous-res").textContent = etat.pays.nom;
+  boite.innerHTML = '<p class="vide">Chargement…</p>';
+  let liste = [];
+  try{
+    const url = SB_URL + "?select=id,nom,pays,ville,tel,photo,galerie,services&order=created_at.desc&limit=50&pays=eq." + encodeURIComponent(etat.pays.nom) + "&ville=eq." + encodeURIComponent(etat.ville);
+    const r = await fetch(url, { headers: { apikey: SB_CLE } });
+    if (!r.ok) throw new Error(r.status);
+    liste = (await r.json()).map(propre);
+  }catch(e){
+    if (jeton !== dernierChargement) return;
+    boite.innerHTML = '<p class="vide">Impossible de charger les coiffeuses. Vérifie ta connexion.</p><button class="btn btn-plein" onclick="afficherCoiffeuses()">Réessayer</button>';
+    return;
+  }
+  if (jeton !== dernierChargement) return;
+  if (AFFICHER_EXEMPLES) liste = liste.concat(COIFFEUSES.filter(c => c.pays === etat.pays.nom && c.ville === etat.ville).map(propre));
+  liste = liste.filter(c => c.services[svc]);
+  courante = liste;
+  $("sous-res").textContent = liste.length + " coiffeuse" + s(liste.length) + " · " + etat.pays.nom;
+  if (!liste.length){
+    boite.innerHTML = `<p class="vide">Pas encore de coiffeuse pour ${esc(svc)} à ${esc(etat.ville)}.<br>Essaie un autre service, ou inscris-toi si tu es coiffeuse.</p>
+      <button class="btn btn-plein" data-va="service">Changer de service</button>
+      <button class="btn btn-gris" onclick="ouvrirCoiffeuse()">Je suis coiffeuse</button>`;
+    return;
+  }
+  const monId = (profilSauve() || {}).id;
+  boite.innerHTML = liste.map((c,i) => {
+    const avatar = c.photo ? `<img class="avatar" src="${c.photo}" alt="Photo de ${esc(c.nom)}">`
+                           : `<div class="avatar" aria-hidden="true">${esc(initiales(c.nom || "?"))}</div>`;
+    const modeles = c.services[svc].map((m,j) =>
+      `<button class="modele" data-modele="${j}"><span class="vign" aria-hidden="true">${ICONES[svc]}</span>
+        <span><b>${esc(m[0])}</b><small>Touche pour choisir</small></span><span class="prix">${fcfa(m[1])}</span></button>`).join("");
+    return `<article class="cf" data-i="${i}">
+      <div class="cf-tete">${avatar}<div><div class="cf-nom">${esc(c.nom)}</div><div class="cf-lieu">${esc(c.ville)}, ${esc(c.pays)}</div>${c.id && c.id === monId ? '<span class="etiquette">Mon profil</span>' : ''}</div></div>
+      ${c.galerie.length ? '<div class="galerie">' + c.galerie.map(g => `<img src="${g}" alt="Coiffure de ${esc(c.nom)}">`).join("") + '</div>' : ''}
+      <div class="cf-titre">Modèles et prix · ${esc(svc)}</div>
+      <div class="modeles">${modeles}</div>
+      <div class="actions">
+        <button class="btn btn-wa" data-wa="contact">WhatsApp</button>
+        <button class="btn btn-res" data-wa="reserver">Réserver</button>
+      </div></article>`;
+  }).join("");
+}
+
+function ouvrirWhatsApp(carte, reserver){
+  const c = courante[+carte.dataset.i];
+  const sel = carte.querySelector(".modele.sel");
+  let msg;
+  if (!reserver){
+    msg = `Bonjour ${c.nom}, je t'ai trouvée sur Africa Beauty. Je cherche une coiffeuse à ${c.ville}.`;
+  } else if (sel){
+    const m = c.services[etat.service][+sel.dataset.modele];
+    msg = `Bonjour ${c.nom}, je t'ai trouvée sur Africa Beauty. Je voudrais réserver : ${etat.service} - ${m[0]} (${fcfa(m[1])}) à ${c.ville}. Quand es-tu disponible ?`;
+  } else {
+    msg = `Bonjour ${c.nom}, je t'ai trouvée sur Africa Beauty. Je voudrais réserver pour : ${etat.service} à ${c.ville}. Quand es-tu disponible ?`;
+  }
+  window.open("https://wa.me/" + c.tel + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+}
+
+
+/* ---- Inscription coiffeuse (enregistrée sur cet appareil pour l'instant) ---- */
+const INDICATIFS = {"Burkina Faso":"226","Mali":"223","Niger":"227","Côte d'Ivoire":"225","Ghana":"233","Sénégal":"221","Togo":"228","Bénin":"229"};
+const CLE = "africa-beauty-profil";
+function profilSauve(){ try{ return JSON.parse(localStorage.getItem(CLE)); }catch(e){ return null; } }
+
+let photoProfil = "", galerie = [], choisis = new Set();
+
+/* Réduit une photo (taille et poids) avant de l'enregistrer */
+function reduire(fichier, max){
+  return new Promise((ok, ko) => {
+    const lecteur = new FileReader();
+    lecteur.onerror = ko;
+    lecteur.onload = () => {
+      const img = new Image();
+      img.onerror = ko;
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        ok(c.toDataURL("image/jpeg", 0.72));
+      };
+      img.src = lecteur.result;
+    };
+    lecteur.readAsDataURL(fichier);
+  });
+}
+
+/* Remplir les listes */
+PAYS.forEach(p => $("f-pays").add(new Option(p.drapeau + " " + p.nom, p.nom)));
+$("f-services").innerHTML = SERVICES.map(v => `<button type="button" class="chip" aria-pressed="false" data-svc="${v.nom}">${v.icone} ${v.nom}</button>`).join("");
+$("blocs-prix").innerHTML = SERVICES.map(v => `<div class="bloc" data-bloc="${v.nom}" hidden>
+  <h3>${v.icone} ${v.nom} : modèles et prix</h3><div class="lignes"></div>
+  <button type="button" class="ajout" data-ajout="${v.nom}">+ Ajouter un modèle</button></div>`).join("");
+
+function ajouterLigne(svc, nom, prix){
+  const l = document.createElement("div"); l.className = "ligne";
+  l.innerHTML = `<input class="saisie m-nom" type="text" placeholder="Ex : Box braids" aria-label="Nom du modèle">
+                 <input class="saisie m-prix" type="number" inputmode="numeric" min="0" placeholder="FCFA" aria-label="Prix en FCFA">
+                 <button type="button" class="suppr" data-suppr aria-label="Supprimer ce modèle">✕</button>`;
+  l.querySelector(".m-nom").value = nom || ""; l.querySelector(".m-prix").value = prix || "";
+  document.querySelector(`[data-bloc="${svc}"] .lignes`).appendChild(l);
+}
+SERVICES.forEach(v => ajouterLigne(v.nom));
+
+function majMiniatures(){
+  $("miniatures").innerHTML = galerie.map((g,i) => `<span class="mini"><img src="${g}" alt="Photo de coiffure"><button type="button" class="suppr-photo" data-photo="${i}" aria-label="Supprimer cette photo">✕</button></span>`).join("");
+}
+$("f-pays").onchange = () => {
+  const p = PAYS.find(x => x.nom === $("f-pays").value);
+  const v = $("f-ville"); v.innerHTML = "";
+  if (!p){ v.add(new Option("Choisis d'abord le pays","")); v.disabled = true; $("f-indicatif").textContent = "+"; return; }
+  v.add(new Option("Choisis ta ville","")); p.villes.forEach(x => v.add(new Option(x, x)));
+  v.disabled = false; $("f-indicatif").textContent = "+" + INDICATIFS[p.nom];
+};
+$("f-profil").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try{ photoProfil = await reduire(f, 300);
+    $("apercu-profil").innerHTML = `<img class="apercu-img" src="${photoProfil}" alt="Ta photo">`; }catch(x){ $("f-erreur").textContent = "Cette photo ne peut pas être lue. Essaie une autre."; }
+};
+$("f-galerie").onchange = async e => {
+  for (const f of e.target.files){
+    if (galerie.length >= 4) break;
+    try{ galerie.push(await reduire(f, 420)); }catch(x){}
+  }
+  e.target.value = ""; majMiniatures();
+};
+
+document.addEventListener("click", e => {
+  const chip = e.target.closest("[data-svc]");
+  if (chip){
+    const n = chip.dataset.svc, on = chip.getAttribute("aria-pressed") !== "true";
+    chip.setAttribute("aria-pressed", on); on ? choisis.add(n) : choisis.delete(n);
+    document.querySelector(`[data-bloc="${n}"]`).hidden = !on; return;
+  }
+  const aj = e.target.closest("[data-ajout]");
+  if (aj) return ajouterLigne(aj.dataset.ajout);
+  const sp = e.target.closest("[data-suppr]");
+  if (sp){
+    const l = sp.closest(".ligne");
+    if (l.parentElement.children.length > 1) l.remove();
+    else { l.querySelector(".m-nom").value = ""; l.querySelector(".m-prix").value = ""; }
+    return;
+  }
+  const ph = e.target.closest("[data-photo]");
+  if (ph){ galerie.splice(+ph.dataset.photo, 1); majMiniatures(); return; }
+  const act = e.target.closest("[data-profil]");
+  if (!act) return;
+  const p = profilSauve();
+  if (act.dataset.profil === "voir" && p){
+    etat.pays = PAYS.find(x => x.nom === p.pays); etat.ville = p.ville; etat.service = Object.keys(p.services)[0];
+    afficherCoiffeuses(); aller("resultats");
+  }
+  if (act.dataset.profil === "modifier" && p && p.jeton) remplirFormulaire(p);
+  if (act.dataset.profil === "supprimer") supprimerProfil();
+});
+
+function remplirFormulaire(p){
+  photoProfil = p.photo || ""; galerie = (p.galerie || []).slice();
+  $("apercu-profil").innerHTML = photoProfil ? `<img class="apercu-img" src="${photoProfil}" alt="Ta photo">` : "📷";
+  $("f-nom").value = p.nom; $("f-pays").value = p.pays; $("f-pays").onchange();
+  $("f-ville").value = p.ville;
+  const ind = INDICATIFS[p.pays]; $("f-tel").value = p.tel.startsWith(ind) ? p.tel.slice(ind.length) : p.tel;
+  choisis = new Set(Object.keys(p.services));
+  SERVICES.forEach(v => {
+    const on = choisis.has(v.nom);
+    document.querySelector(`[data-svc="${v.nom}"]`).setAttribute("aria-pressed", on);
+    const bloc = document.querySelector(`[data-bloc="${v.nom}"]`); bloc.hidden = !on;
+    if (on){ bloc.querySelector(".lignes").innerHTML = ""; p.services[v.nom].forEach(m => ajouterLigne(v.nom, m[0], m[1])); }
+  });
+  majMiniatures(); $("f-erreur").textContent = "";
+  $("mon-profil").hidden = true; $("form-insc").hidden = false; window.scrollTo(0,0);
+  modif = true; $("form-insc").querySelector("[type=submit]").textContent = "Enregistrer les changements";
+}
+
+async function supprimerProfil(){
+  const p = profilSauve(); if (!p || !p.jeton) return;
+  if (!confirm("Supprimer ton profil ? Les clientes ne pourront plus te trouver.")) return;
+  try{
+    const r = await fetch(SB_RPC + "supprimer_profil", { method: "POST",
+      headers: { apikey: SB_CLE, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_id: p.id, p_jeton: p.jeton }) });
+    if (!r.ok || (await r.json()) !== true) throw new Error("echec");
+    try{ localStorage.removeItem(CLE); }catch(x){}
+  }catch(x){ alert("La suppression a échoué. Vérifie ta connexion et réessaie."); return; }
+  ouvrirCoiffeuse();
+}
+
+function ouvrirCoiffeuse(){
+  const p = profilSauve();
+  aller("coiffeuse");
+  if (p){
+    $("form-insc").hidden = true; $("mon-profil").hidden = false;
+    $("mon-profil").innerHTML = `<div class="recap"><div class="lieu">${esc(p.nom)}</div>
+      <div class="pays">${esc(p.ville)}, ${esc(p.pays)} · ${Object.keys(p.services).map(esc).join(", ")}</div></div>
+      <p class="suite">Ton profil est publié. Les clientes de ta ville peuvent maintenant te trouver et te contacter sur WhatsApp.</p>
+      <button class="btn btn-plein" data-profil="voir">Voir ma fiche</button>
+      ${p.jeton ? '<button class="btn btn-gris" data-profil="modifier">Modifier mon profil</button><button class="btn btn-gris" data-profil="supprimer">Supprimer mon profil</button>'
+                : '<p class="note">Ce profil ne peut pas être modifié depuis l\'app. Contacte l\'équipe Africa Beauty.</p>'}`;
+  } else {
+    $("mon-profil").hidden = true; $("form-insc").hidden = false;
+    $("form-insc").reset(); photoProfil = ""; galerie = []; choisis = new Set();
+    modif = false; $("form-insc").querySelector("[type=submit]").textContent = "Créer mon profil";
+    $("apercu-profil").textContent = "📷"; majMiniatures(); $("f-pays").onchange();
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
+    document.querySelectorAll(".bloc").forEach(b => { b.hidden = true; b.querySelector(".lignes").innerHTML = ""; ajouterLigne(b.dataset.bloc); });
+  }
+}
+
+$("form-insc").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = m => { $("f-erreur").textContent = m; };
+  const nom = $("f-nom").value.trim(), pays = $("f-pays").value, ville = $("f-ville").value;
+  if (!nom) return err("Écris ton nom.");
+  if (!pays) return err("Choisis ton pays.");
+  if (!ville) return err("Choisis ta ville.");
+  const ind = INDICATIFS[pays]; let d = $("f-tel").value.replace(/\D/g, "");
+  if (d.startsWith(ind) && d.length >= ind.length + 8) { /* déjà avec indicatif */ } else d = ind + d.replace(/^0+/, "");
+  if (d.length < ind.length + 8) return err("Vérifie ton numéro WhatsApp.");
+  if (!choisis.size) return err("Choisis au moins un service.");
+  const services = {};
+  for (const n of choisis){
+    const lignes = [...document.querySelectorAll(`[data-bloc="${n}"] .ligne`)].map(l => [l.querySelector(".m-nom").value.trim(), Math.round(+l.querySelector(".m-prix").value)]).filter(m => m[0] && m[1] > 0);
+    if (!lignes.length) return err("Pour " + n + ", écris au moins un modèle avec son prix.");
+    services[n] = lignes;
+  }
+  const bouton = e.submitter || $("form-insc").querySelector("[type=submit]");
+  bouton.disabled = true; const texte = bouton.textContent; bouton.textContent = "Envoi en cours…"; err("");
+  const profil = { nom, pays, ville, tel: d, photo: photoProfil, galerie, services };
+  const ancien = profilSauve();
+  try{
+    if (modif && ancien && ancien.jeton){
+      const r = await fetch(SB_RPC + "modifier_profil", { method: "POST",
+        headers: { apikey: SB_CLE, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_id: ancien.id, p_jeton: ancien.jeton, p_data: profil }) });
+      if (!r.ok || (await r.json()) !== true) throw new Error("echec");
+      try{ localStorage.setItem(CLE, JSON.stringify(Object.assign({ id: ancien.id, jeton: ancien.jeton }, profil))); }catch(x){}
+    } else {
+      const jeton = nouveauJeton();
+      const r = await fetch(SB_URL + "?select=id", { method: "POST",
+        headers: { apikey: SB_CLE, "Content-Type": "application/json", Prefer: "return=representation" },
+        body: JSON.stringify(Object.assign({ jeton }, profil)) });
+      if (!r.ok) throw new Error(r.status);
+      const ligne = (await r.json())[0] || {};
+      try{ localStorage.setItem(CLE, JSON.stringify(Object.assign({ id: ligne.id, jeton }, profil))); }catch(x){}
+    }
+  }catch(x){
+    bouton.disabled = false; bouton.textContent = texte;
+    return err("L'envoi a échoué. Vérifie ta connexion internet et réessaie.");
+  }
+  bouton.disabled = false; bouton.textContent = texte; modif = false;
+  err(""); ouvrirCoiffeuse(); window.scrollTo(0,0);
+});
+
+/* Clics */
+$("btn-chercher").onclick = () => aller("pays");
+$("btn-coiffeuse").onclick = ouvrirCoiffeuse;
+document.addEventListener("click", e => {
+  const retour = e.target.closest("[data-va]");
+  if (retour) return aller(retour.dataset.va);
+
+  const bp = e.target.closest("[data-pays]");
+  if (bp){
+    etat.pays = PAYS[+bp.dataset.pays]; etat.ville = null;
+    afficherVilles(); return aller("ville");
+  }
+  const bs = e.target.closest("[data-service]");
+  if (bs){ etat.service = bs.dataset.service; afficherCoiffeuses(); return aller("resultats"); }
+  const bm = e.target.closest("[data-modele]");
+  if (bm){
+    const carte = bm.closest(".cf"), deja = bm.classList.contains("sel");
+    carte.querySelectorAll(".modele").forEach(m => m.classList.remove("sel"));
+    if (!deja) bm.classList.add("sel");
+    return;
+  }
+  const bw = e.target.closest("[data-wa]");
+  if (bw) return ouvrirWhatsApp(bw.closest(".cf"), bw.dataset.wa === "reserver");
+  const bv = e.target.closest("[data-ville]");
+  if (bv){
+    etat.ville = bv.dataset.ville;
+    $("sous-service").textContent = etat.ville + ", " + etat.pays.nom;
+    aller("service");
+  }
+});
+</script>
+</body>
+</html>
